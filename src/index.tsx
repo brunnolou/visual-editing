@@ -1,105 +1,142 @@
 import { serve } from "bun";
 import index from "./index.html";
-import { readFileSync, writeFileSync } from "fs";
-import { parse } from "@babel/parser";
-import traverse from "@babel/traverse";
-import generate from "@babel/generator";
-import * as t from "@babel/types";
+import { createASTUpdaterFromDessnId } from "./lib/ast-utils";
 
 const server = serve({
-	routes: {
-		// Serve index.html for all unmatched routes.
-		"/*": index,
+  routes: {
+    // Serve index.html for all unmatched routes.
+    "/*": index,
 
-		"/api/hello": {
-			async GET(req) {
-				return Response.json({
-					message: "Hello, world!",
-					method: "GET",
-				});
-			},
-			async PUT(req) {
-				return Response.json({
-					message: "Hello, world!",
-					method: "PUT",
-				});
-			},
-		},
+    "/api/update-ast": {
+      async POST(req) {
+        try {
+          const { targetId, newText } = await req.json();
 
-		"/api/hello/:name": async (req) => {
-			const name = req.params.name;
-			return Response.json({
-				message: `Hello, ${name}!`,
-			});
-		},
+          // Create AST updater from the target ID
+          const astUpdater = createASTUpdaterFromDessnId(targetId);
 
-		"/api/update-ast": {
-			async POST(req) {
-				try {
-					const { targetId, newText } = await req.json();
+          // Update text by dessn-id
+          const result = astUpdater.updateTextByDessnId(targetId, newText);
 
-					// Read the current App.tsx file
-					const filePath = "./src/App.tsx";
-					const sourceCode = readFileSync(filePath, "utf-8");
+          if (result.success) {
+            return Response.json({
+              success: true,
+              message: result.message,
+            });
+          } else {
+            return Response.json(
+              {
+                success: false,
+                error: result.message,
+              },
+              { status: 400 },
+            );
+          }
+        } catch (error) {
+          console.error("Error updating AST:", error);
+          return Response.json(
+            {
+              success: false,
+              error: error instanceof Error ? error.message : "Unknown error",
+            },
+            { status: 500 },
+          );
+        }
+      },
+    },
 
-					// Parse the code into AST
-					const ast = parse(sourceCode, {
-						sourceType: "module",
-						plugins: ["jsx", "typescript"],
-					});
+    "/api/update-attribute": {
+      async POST(req) {
+        try {
+          const { targetId, attributeName, attributeValue } = await req.json();
 
-					// Traverse and modify the AST
-					traverse(ast, {
-						JSXText(path) {
-							// For now, hardcode to find "Test" text and replace with newText
-							if (path.node.value.trim() === "Test") {
-								path.node.value = newText;
-							}
-						},
-					});
+          // Create AST updater from the target ID
+          const astUpdater = createASTUpdaterFromDessnId(targetId);
 
-					// Generate code from modified AST
-					const output = generate(ast, {
-						retainLines: true,
-						compact: false,
-					});
+          // Update attribute by dessn-id
+          const result = astUpdater.updateAttributeByDessnId(
+            targetId,
+            attributeName,
+            attributeValue,
+          );
 
-					// Write the modified code back to file
-					writeFileSync(filePath, output.code);
+          if (result.success) {
+            return Response.json({
+              success: true,
+              message: result.message,
+            });
+          } else {
+            return Response.json(
+              {
+                success: false,
+                error: result.message,
+              },
+              { status: 400 },
+            );
+          }
+        } catch (error) {
+          console.error("Error updating attribute:", error);
+          return Response.json(
+            {
+              success: false,
+              error: error instanceof Error ? error.message : "Unknown error",
+            },
+            { status: 500 },
+          );
+        }
+      },
+    },
 
-					// Format the file with biome after saving
-					const { execSync } = require("child_process");
-					try {
-						execSync(`bunx biome format --write ${filePath}`, { stdio: "pipe" });
-					} catch (formatError) {
-						console.warn("Biome formatting failed:", formatError);
-					}
+    "/api/update-component-prop": {
+      async POST(req) {
+        try {
+          const { targetId, propName, propValue } = await req.json();
 
-					return Response.json({
-						success: true,
-						message: "AST updated successfully",
-					});
-				} catch (error) {
-					console.error("Error updating AST:", error);
-					return Response.json(
-						{
-							success: false,
-							error: error instanceof Error ? error.message : "Unknown error",
-						},
-						{ status: 500 },
-					);
-				}
-			},
-		},
-	},
+          // Create AST updater from the target ID
+          const astUpdater = createASTUpdaterFromDessnId(targetId);
 
-	development: process.env.NODE_ENV !== "production" && {
-		// Enable browser hot reloading in development
-		hmr: true,
+          // Update component prop by dessn-id
+          const result = astUpdater.updateComponentPropByDessnId(
+            targetId,
+            propName,
+            propValue,
+          );
 
-		// Echo console logs from the browser to the server
-		console: true,
-	},
+          if (result.success) {
+            return Response.json({
+              success: true,
+              message: result.message,
+            });
+          } else {
+            return Response.json(
+              {
+                success: false,
+                error: result.message,
+              },
+              { status: 400 },
+            );
+          }
+        } catch (error) {
+          console.error("Error updating component prop:", error);
+          return Response.json(
+            {
+              success: false,
+              error: error instanceof Error ? error.message : "Unknown error",
+            },
+            { status: 500 },
+          );
+        }
+      },
+    },
+  },
+
+  development: process.env.NODE_ENV !== "production" && {
+    // Enable browser hot reloading in development
+    hmr: true,
+
+    // Echo console logs from the browser to the server
+    console: true,
+  },
 });
 
 console.log(`🚀 Server running at ${server.url}`);
