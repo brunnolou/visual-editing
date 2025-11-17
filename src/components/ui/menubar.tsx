@@ -70,11 +70,7 @@ function MenubarContent({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Content>) {
   return (
-    <MenubarPortal
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/menubar.tsx:73:4"
-      data-dessn-simple-class="true"
-    >
+    <MenubarPortal>
       <MenubarPrimitive.Content
         data-slot="menubar-content"
         align={align}
@@ -129,19 +125,9 @@ function MenubarCheckboxItem({
       checked={checked}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/menubar.tsx:132:6"
-        data-dessn-simple-class="true"
-      >
+      <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
-          <CheckIcon
-            className="size-4"
-            data-dessn-type="div"
-            data-dessn-id="src/components/ui/menubar.tsx:139:10"
-            data-dessn-simple-class="true"
-          />
+          <CheckIcon className="size-4" />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -163,19 +149,9 @@ function MenubarRadioItem({
       )}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/menubar.tsx:166:6"
-        data-dessn-simple-class="true"
-      >
+      <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
-          <CircleIcon
-            className="size-2 fill-current"
-            data-dessn-type="div"
-            data-dessn-id="src/components/ui/menubar.tsx:173:10"
-            data-dessn-simple-class="true"
-          />
+          <CircleIcon className="size-2 fill-current" />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -255,12 +231,7 @@ function MenubarSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon
-        className="ml-auto h-4 w-4"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/menubar.tsx:258:6"
-        data-dessn-simple-class="true"
-      />
+      <ChevronRightIcon className="ml-auto h-4 w-4" />
     </MenubarPrimitive.SubTrigger>
   );
 }

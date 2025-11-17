@@ -22,11 +22,7 @@ function ScrollArea({
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
-      <ScrollBar
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/scroll-area.tsx:25:6"
-        data-dessn-simple-class="true"
-      />
+      <ScrollBar />
 
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>

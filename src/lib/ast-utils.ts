@@ -16,15 +16,15 @@ export interface ASTUpdateOptions {
 }
 
 /**
- * Extracts the file path from a dessn-id
- * @param dessnId - The dessn-id in format "path/to/file.tsx:line:column"
+ * Extracts the file path from a vibeviz-id
+ * @param vibeVizId - The vibeviz-id in format "path/to/file.tsx:line:column"
  * @returns The file path
  */
-export function getFilePathFromDessnId(dessnId: string): string {
+export function getFilePathFromVibeVizId(vibeVizId: string): string {
   // Split by ':' and take everything except the last two parts (line:column)
-  const parts = dessnId.split(":");
+  const parts = vibeVizId.split(":");
   if (parts.length < 3) {
-    throw new Error(`Invalid dessn-id format: ${dessnId}`);
+    throw new Error(`Invalid vibeviz-id format: ${vibeVizId}`);
   }
 
   // Remove the last two parts (line and column) and join the rest
@@ -33,24 +33,24 @@ export function getFilePathFromDessnId(dessnId: string): string {
 }
 
 /**
- * Extracts line and column from a dessn-id
- * @param dessnId - The dessn-id in format "path/to/file.tsx:line:column"
+ * Extracts line and column from a vibeviz-id
+ * @param vibeVizId - The vibeviz-id in format "path/to/file.tsx:line:column"
  * @returns Object with line and column numbers
  */
-export function getLineColumnFromDessnId(dessnId: string): {
+export function getLineColumnFromVibeVizId(vibeVizId: string): {
   line: number;
   column: number;
 } {
-  const parts = dessnId.split(":");
+  const parts = vibeVizId.split(":");
   if (parts.length < 3) {
-    throw new Error(`Invalid dessn-id format: ${dessnId}`);
+    throw new Error(`Invalid vibeviz-id format: ${vibeVizId}`);
   }
 
   const line = parseInt(parts[parts.length - 2], 10);
   const column = parseInt(parts[parts.length - 1], 10);
 
   if (Number.isNaN(line) || Number.isNaN(column)) {
-    throw new Error(`Invalid line or column in dessn-id: ${dessnId}`);
+    throw new Error(`Invalid line or column in vibeviz-id: ${vibeVizId}`);
   }
 
   return { line, column };
@@ -85,8 +85,8 @@ export class ASTUpdater {
       this.formatFile();
     }
 
-    // Run add-dessn script to add dessn attributes
-    this.runAddDessnScript();
+    // Run add-vibeviz script to add vibeviz attributes
+    this.runAddVibeVizScript();
   }
 
   private formatFile(): void {
@@ -100,21 +100,21 @@ export class ASTUpdater {
     }
   }
 
-  private runAddDessnScript(): void {
+  private runAddVibeVizScript(): void {
     try {
       const { execSync } = require("node:child_process");
-      execSync(`bun run add-dessn ${this.filePath}`, {
+      execSync(`bun run add-vibeviz ${this.filePath}`, {
         stdio: "pipe",
       });
-    } catch (dessnError) {
-      console.warn("Add-dessn script failed:", dessnError);
+    } catch (vibeVizError) {
+      console.warn("Add-vibeviz script failed:", vibeVizError);
     }
   }
 
   /**
-   * Updates text content of an element identified by its data-dessn-id
+   * Updates text content of an element identified by its data-vibeviz-id
    */
-  updateTextByDessnId(targetId: string, newText: string): ASTUpdateResult {
+  updateTextByVibeVizId(targetId: string, newText: string): ASTUpdateResult {
     try {
       const ast = this.readAndParse();
       let found = false;
@@ -123,17 +123,17 @@ export class ASTUpdater {
         JSXElement(path) {
           const node = path.node;
 
-          // Check if this element has the target data-dessn-id
-          const dessnIdAttr = node.openingElement.attributes.find(
+          // Check if this element has the target data-vibeviz-id
+          const vibeVizIdAttr = node.openingElement.attributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-id" &&
+              attr.name.name === "data-vibeviz-id" &&
               t.isStringLiteral(attr.value) &&
               attr.value.value === targetId,
           );
 
-          if (dessnIdAttr) {
+          if (vibeVizIdAttr) {
             found = true;
 
             // Find and update text content
@@ -154,7 +154,7 @@ export class ASTUpdater {
       if (!found) {
         return {
           success: false,
-          message: `Element with data-dessn-id "${targetId}" not found`,
+          message: `Element with data-vibeviz-id "${targetId}" not found`,
         };
       }
 
@@ -162,7 +162,7 @@ export class ASTUpdater {
 
       return {
         success: true,
-        message: `Successfully updated text for element with data-dessn-id "${targetId}"`,
+        message: `Successfully updated text for element with data-vibeviz-id "${targetId}"`,
       };
     } catch (error) {
       return {
@@ -174,9 +174,9 @@ export class ASTUpdater {
   }
 
   /**
-   * Updates an attribute of an element identified by its data-dessn-id
+   * Updates an attribute of an element identified by its data-vibeviz-id
    */
-  updateAttributeByDessnId(
+  updateAttributeByVibeVizId(
     targetId: string,
     attributeName: string,
     attributeValue: string,
@@ -189,17 +189,17 @@ export class ASTUpdater {
         JSXElement(path) {
           const node = path.node;
 
-          // Check if this element has the target data-dessn-id
-          const dessnIdAttr = node.openingElement.attributes.find(
+          // Check if this element has the target data-vibeviz-id
+          const vibeVizIdAttr = node.openingElement.attributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-id" &&
+              attr.name.name === "data-vibeviz-id" &&
               t.isStringLiteral(attr.value) &&
               attr.value.value === targetId,
           );
 
-          if (dessnIdAttr) {
+          if (vibeVizIdAttr) {
             found = true;
 
             // Find existing attribute
@@ -234,7 +234,7 @@ export class ASTUpdater {
       if (!found) {
         return {
           success: false,
-          message: `Element with data-dessn-id "${targetId}" not found`,
+          message: `Element with data-vibeviz-id "${targetId}" not found`,
         };
       }
 
@@ -242,7 +242,7 @@ export class ASTUpdater {
 
       return {
         success: true,
-        message: `Successfully updated ${attributeName} for element with data-dessn-id "${targetId}"`,
+        message: `Successfully updated ${attributeName} for element with data-vibeviz-id "${targetId}"`,
       };
     } catch (error) {
       return {
@@ -254,9 +254,9 @@ export class ASTUpdater {
   }
 
   /**
-   * Updates a component prop of an element identified by its data-dessn-id
+   * Updates a component prop of an element identified by its data-vibeviz-id
    */
-  updateComponentPropByDessnId(
+  updateComponentPropByVibeVizId(
     targetId: string,
     propName: string,
     propValue: string,
@@ -269,17 +269,17 @@ export class ASTUpdater {
         JSXElement(path) {
           const node = path.node;
 
-          // Check if this element has the target data-dessn-id
-          const dessnIdAttr = node.openingElement.attributes.find(
+          // Check if this element has the target data-vibeviz-id
+          const vibeVizIdAttr = node.openingElement.attributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-id" &&
+              attr.name.name === "data-vibeviz-id" &&
               t.isStringLiteral(attr.value) &&
               attr.value.value === targetId,
           );
 
-          if (dessnIdAttr) {
+          if (vibeVizIdAttr) {
             found = true;
 
             // Find existing prop
@@ -314,7 +314,7 @@ export class ASTUpdater {
       if (!found) {
         return {
           success: false,
-          message: `Element with data-dessn-id "${targetId}" not found`,
+          message: `Element with data-vibeviz-id "${targetId}" not found`,
         };
       }
 
@@ -322,7 +322,7 @@ export class ASTUpdater {
 
       return {
         success: true,
-        message: `Successfully updated ${propName} prop for element with data-dessn-id "${targetId}"`,
+        message: `Successfully updated ${propName} prop for element with data-vibeviz-id "${targetId}"`,
       };
     } catch (error) {
       return {
@@ -345,12 +345,12 @@ export function createASTUpdater(
 }
 
 /**
- * Factory function to create an AST updater from a dessn-id
+ * Factory function to create an AST updater from a vibeviz-id
  */
-export function createASTUpdaterFromDessnId(
-  dessnId: string,
+export function createASTUpdaterFromVibeVizId(
+  vibeVizId: string,
   formatAfterUpdate = true,
 ): ASTUpdater {
-  const filePath = getFilePathFromDessnId(dessnId);
+  const filePath = getFilePathFromVibeVizId(vibeVizId);
   return new ASTUpdater({ filePath, formatAfterUpdate });
 }

@@ -9,7 +9,9 @@
     "dev": "bun --hot src/index.tsx",
     "start": "NODE_ENV=production bun src/index.tsx",
     "build": "bun run build.ts",
-    "add-dessn": "bun scripts/add-dessn-attributes.ts"
+    "vibeviz:add": "bun scripts/vibeviz-attributes.ts",
+    "vibeviz:remove": "bun scripts/vibeviz-attributes.ts --cleanup",
+    "vibeviz:remove:file": "bun scripts/vibeviz-attributes.ts --cleanup"
   },
   "dependencies": {
     "@babel/generator": "^7.28.0",

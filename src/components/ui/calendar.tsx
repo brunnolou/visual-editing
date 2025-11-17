@@ -136,12 +136,7 @@ function Calendar({
         Chevron: ({ className, orientation, ...props }) => {
           if (orientation === "left") {
             return (
-              <ChevronLeftIcon
-                className={cn("size-4", className)}
-                {...props}
-                data-dessn-type="div"
-                data-dessn-id="src/components/ui/calendar.tsx:139:14"
-              />
+              <ChevronLeftIcon className={cn("size-4", className)} {...props} />
             );
           }
 
@@ -150,36 +145,19 @@ function Calendar({
               <ChevronRightIcon
                 className={cn("size-4", className)}
                 {...props}
-                data-dessn-type="div"
-                data-dessn-id="src/components/ui/calendar.tsx:150:14"
               />
             );
           }
 
           return (
-            <ChevronDownIcon
-              className={cn("size-4", className)}
-              {...props}
-              data-dessn-type="div"
-              data-dessn-id="src/components/ui/calendar.tsx:160:12"
-            />
+            <ChevronDownIcon className={cn("size-4", className)} {...props} />
           );
         },
         DayButton: CalendarDayButton,
         WeekNumber: ({ children, ...props }) => {
           return (
-            <td
-              {...props}
-              data-dessn-type="div"
-              data-dessn-id="src/components/ui/calendar.tsx:171:12"
-              data-dessn-simple-class="true"
-            >
-              <div
-                className="flex size-(--cell-size) items-center justify-center text-center"
-                data-dessn-type="div"
-                data-dessn-id="src/components/ui/calendar.tsx:177:14"
-                data-dessn-simple-class="true"
-              >
+            <td {...props}>
+              <div className="flex size-(--cell-size) items-center justify-center text-center">
                 {children}
               </div>
             </td>
@@ -188,8 +166,6 @@ function Calendar({
         ...components,
       }}
       {...props}
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/calendar.tsx:27:4"
     />
   );
 }
@@ -228,13 +204,6 @@ function CalendarDayButton({
         className,
       )}
       {...props}
-      data-dessn-type="component"
-      data-dessn-id="src/components/ui/calendar.tsx:211:4"
-      data-dessn-component-name="Button"
-      data-dessn-component-props={
-        '[{"name":"variant","type":"string","possibleValues":["default","destructive","outline","secondary","ghost","link"],"isOptional":true,"defaultValue":"default","selectedValue":"ghost"},{"name":"size","type":"string","possibleValues":["default","sm","lg","icon"],"isOptional":true,"defaultValue":"default","selectedValue":"icon"}]'
-      }
-      data-dessn-source="src/components/ui/button.tsx"
     />
   );
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// dessn compiler
+// vibeviz compiler
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import generate from "@babel/generator";
@@ -9,10 +9,10 @@ import * as t from "@babel/types";
 import { componentSourceResolver } from "../src/lib/component-source-resolver";
 import { getComponentPropsInfo } from "./getComponentPropsInfo";
 
-// Image elements that should get data-dessn-type="img"
+// Image elements that should get data-vibeviz-type="img"
 const IMG_ELEMENTS = new Set(["img", "Image"]);
 
-function getDessnId(filePath: string, line: number, column: number): string {
+function getVibeVizId(filePath: string, line: number, column: number): string {
   const relativePath = path.relative(process.cwd(), filePath);
   return `${relativePath}:${line}:${column}`;
 }
@@ -129,7 +129,7 @@ function getComponentSource(
     (attr) =>
       t.isJSXAttribute(attr) &&
       t.isJSXIdentifier(attr.name) &&
-      attr.name.name === "data-dessn-component-name"
+      attr.name.name === "data-vibeviz-component-name"
   );
 
   if (
@@ -160,41 +160,41 @@ function getComponentSource(
   return relativePath;
 }
 
-function hasDessnIgnore(node: t.JSXElement): boolean {
+function hasVibeVizIgnore(node: t.JSXElement): boolean {
   return node.openingElement.attributes.some(
     (attr) =>
       t.isJSXAttribute(attr) &&
       t.isJSXIdentifier(attr.name) &&
-      (attr.name.name === "data-dessn-ignore" || attr.name.name === "data-slot")
+      (attr.name.name === "data-vibeviz-ignore" || attr.name.name === "data-slot")
   );
 }
 
-function removeDessnAttributes(node: t.JSXElement): void {
+function removeVibeVizAttributes(node: t.JSXElement): void {
   node.openingElement.attributes = node.openingElement.attributes.filter(
     (attr) =>
       !(
         t.isJSXAttribute(attr) &&
         t.isJSXIdentifier(attr.name) &&
-        (attr.name.name === "data-dessn-type" ||
-          attr.name.name === "data-dessn-id" ||
-          attr.name.name === "data-dessn-component-name" ||
-          attr.name.name === "data-dessn-simple-class" ||
-          attr.name.name === "data-dessn-component-props" ||
-          attr.name.name === "data-dessn-source")
+        (attr.name.name === "data-vibeviz-type" ||
+          attr.name.name === "data-vibeviz-id" ||
+          attr.name.name === "data-vibeviz-component-name" ||
+          attr.name.name === "data-vibeviz-simple-class" ||
+          attr.name.name === "data-vibeviz-component-props" ||
+          attr.name.name === "data-vibeviz-source")
       )
   );
 }
 
-function cleanupDessnAttributes(ast: t.File): void {
+function cleanupVibeVizAttributes(ast: t.File): void {
   traverse(ast, {
     JSXElement(path) {
       const node = path.node;
-      removeDessnAttributes(node);
+      removeVibeVizAttributes(node);
     },
   });
 }
 
-function addDessnAttributes(ast: t.File, filePath: string): void {
+function addVibeVizAttributes(ast: t.File, filePath: string): void {
   const _idCounter = 0;
   let ignoredDepth = 0;
 
@@ -212,17 +212,17 @@ function addDessnAttributes(ast: t.File, filePath: string): void {
         }
 
         // Check if we're entering an ignored context
-        if (hasDessnIgnore(node)) {
+        if (hasVibeVizIgnore(node)) {
           ignoredDepth++;
-          // Remove any existing data-dessn-* attributes from ignored elements
-          removeDessnAttributes(node);
+          // Remove any existing data-vibeviz-* attributes from ignored elements
+          removeVibeVizAttributes(node);
           return;
         }
 
         // Check if we're in an ignored context
         if (ignoredDepth > 0) {
-          // Remove any existing data-dessn-* attributes from ignored elements
-          removeDessnAttributes(node);
+          // Remove any existing data-vibeviz-* attributes from ignored elements
+          removeVibeVizAttributes(node);
           return;
         }
       },
@@ -238,33 +238,33 @@ function addDessnAttributes(ast: t.File, filePath: string): void {
         }
 
         // Check if we're exiting an ignored context
-        if (hasDessnIgnore(node)) {
+        if (hasVibeVizIgnore(node)) {
           ignoredDepth--;
           return;
         }
 
         // If we're not in an ignored context, process the element
         if (ignoredDepth === 0) {
-          // Determine dessn type
-          let dessnType = "div"; // default
+          // Determine vibeviz type
+          let vibeVizType = "div"; // default
           let componentName: string | null = null;
 
           if (shouldBeTextType(node, filePath)) {
-            dessnType = "text";
+            vibeVizType = "text";
           } else if (shouldBeImgType(node)) {
-            dessnType = "img";
+            vibeVizType = "img";
           } else if (shouldBeComponentType(node, filePath)) {
             componentName = getComponentName(node);
             // If component has only text children, it should be "text" type
             if (hasOnlyTextContent(node)) {
-              dessnType = "text";
+              vibeVizType = "text";
             } else {
-              dessnType = "component";
+              vibeVizType = "component";
             }
           }
 
-          // Generate dessn id
-          const dessnId = getDessnId(
+          // Generate vibeviz id
+          const vibeVizId = getVibeVizId(
             filePath,
             node.loc?.start?.line || 1,
             node.loc?.start?.column || 1
@@ -275,127 +275,127 @@ function addDessnAttributes(ast: t.File, filePath: string): void {
 
           // Check if attributes already exist and update them
           const existingAttributes = node.openingElement.attributes;
-          let dessnTypeAttr = existingAttributes.find(
+          let vibeVizTypeAttr = existingAttributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-type"
+              attr.name.name === "data-vibeviz-type"
           ) as t.JSXAttribute | undefined;
 
-          let dessnIdAttr = existingAttributes.find(
+          let vibeVizIdAttr = existingAttributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-id"
+              attr.name.name === "data-vibeviz-id"
           ) as t.JSXAttribute | undefined;
 
-          let dessnComponentNameAttr = existingAttributes.find(
+          let vibeVizComponentNameAttr = existingAttributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-component-name"
+              attr.name.name === "data-vibeviz-component-name"
           ) as t.JSXAttribute | undefined;
 
-          let dessnSimpleClassAttr = existingAttributes.find(
+          let vibeVizSimpleClassAttr = existingAttributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-simple-class"
+              attr.name.name === "data-vibeviz-simple-class"
           ) as t.JSXAttribute | undefined;
 
-          let dessnComponentPropsAttr = existingAttributes.find(
+          let vibeVizComponentPropsAttr = existingAttributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-component-props"
+              attr.name.name === "data-vibeviz-component-props"
           ) as t.JSXAttribute | undefined;
 
-          let dessnSourceAttr = existingAttributes.find(
+          let vibeVizSourceAttr = existingAttributes.find(
             (attr) =>
               t.isJSXAttribute(attr) &&
               t.isJSXIdentifier(attr.name) &&
-              attr.name.name === "data-dessn-source"
+              attr.name.name === "data-vibeviz-source"
           ) as t.JSXAttribute | undefined;
 
-          // Update or add data-dessn-type
-          if (dessnTypeAttr) {
-            dessnTypeAttr.value = t.stringLiteral(dessnType);
+          // Update or add data-vibeviz-type
+          if (vibeVizTypeAttr) {
+            vibeVizTypeAttr.value = t.stringLiteral(vibeVizType);
           } else {
-            dessnTypeAttr = t.jsxAttribute(
-              t.jsxIdentifier("data-dessn-type"),
-              t.stringLiteral(dessnType)
+            vibeVizTypeAttr = t.jsxAttribute(
+              t.jsxIdentifier("data-vibeviz-type"),
+              t.stringLiteral(vibeVizType)
             );
-            existingAttributes.push(dessnTypeAttr);
+            existingAttributes.push(vibeVizTypeAttr);
           }
 
-          // Update or add data-dessn-id
-          if (dessnIdAttr) {
-            dessnIdAttr.value = t.stringLiteral(dessnId);
+          // Update or add data-vibeviz-id
+          if (vibeVizIdAttr) {
+            vibeVizIdAttr.value = t.stringLiteral(vibeVizId);
           } else {
-            dessnIdAttr = t.jsxAttribute(
-              t.jsxIdentifier("data-dessn-id"),
-              t.stringLiteral(dessnId)
+            vibeVizIdAttr = t.jsxAttribute(
+              t.jsxIdentifier("data-vibeviz-id"),
+              t.stringLiteral(vibeVizId)
             );
-            existingAttributes.push(dessnIdAttr);
+            existingAttributes.push(vibeVizIdAttr);
           }
 
-          // Update or add data-dessn-component-name (only for components)
+          // Update or add data-vibeviz-component-name (only for components)
           if (componentName) {
-            if (dessnComponentNameAttr) {
-              dessnComponentNameAttr.value = t.stringLiteral(componentName);
+            if (vibeVizComponentNameAttr) {
+              vibeVizComponentNameAttr.value = t.stringLiteral(componentName);
             } else {
-              dessnComponentNameAttr = t.jsxAttribute(
-                t.jsxIdentifier("data-dessn-component-name"),
+              vibeVizComponentNameAttr = t.jsxAttribute(
+                t.jsxIdentifier("data-vibeviz-component-name"),
                 t.stringLiteral(componentName)
               );
-              existingAttributes.push(dessnComponentNameAttr);
+              existingAttributes.push(vibeVizComponentNameAttr);
             }
           }
 
-          // Update or add data-dessn-simple-class (for elements with simple className)
+          // Update or add data-vibeviz-simple-class (for elements with simple className)
           if (hasSimpleClass) {
-            if (dessnSimpleClassAttr) {
-              dessnSimpleClassAttr.value = t.stringLiteral("true");
+            if (vibeVizSimpleClassAttr) {
+              vibeVizSimpleClassAttr.value = t.stringLiteral("true");
             } else {
-              dessnSimpleClassAttr = t.jsxAttribute(
-                t.jsxIdentifier("data-dessn-simple-class"),
+              vibeVizSimpleClassAttr = t.jsxAttribute(
+                t.jsxIdentifier("data-vibeviz-simple-class"),
                 t.stringLiteral("true")
               );
-              existingAttributes.push(dessnSimpleClassAttr);
+              existingAttributes.push(vibeVizSimpleClassAttr);
             }
           }
 
-          // Update or add data-dessn-component-props (for components with serializable props)
-          if ((dessnType === "component" || componentName) && componentName) {
+          // Update or add data-vibeviz-component-props (for components with serializable props)
+          if ((vibeVizType === "component" || componentName) && componentName) {
             const componentPropsInfo = getComponentPropsInfo(node, filePath);
             if (componentPropsInfo) {
-              if (dessnComponentPropsAttr) {
+              if (vibeVizComponentPropsAttr) {
                 // Use JSX expression instead of string literal
-                dessnComponentPropsAttr.value = t.jsxExpressionContainer(
+                vibeVizComponentPropsAttr.value = t.jsxExpressionContainer(
                   t.stringLiteral(componentPropsInfo)
                 );
               } else {
-                dessnComponentPropsAttr = t.jsxAttribute(
-                  t.jsxIdentifier("data-dessn-component-props"),
+                vibeVizComponentPropsAttr = t.jsxAttribute(
+                  t.jsxIdentifier("data-vibeviz-component-props"),
                   t.jsxExpressionContainer(t.stringLiteral(componentPropsInfo))
                 );
-                existingAttributes.push(dessnComponentPropsAttr);
+                existingAttributes.push(vibeVizComponentPropsAttr);
               }
             }
           }
 
-          // Update or add data-dessn-source (for components)
+          // Update or add data-vibeviz-source (for components)
           if (componentName) {
             const componentSource = getComponentSource(node, filePath);
             if (componentSource) {
-              if (dessnSourceAttr) {
-                dessnSourceAttr.value = t.stringLiteral(componentSource);
+              if (vibeVizSourceAttr) {
+                vibeVizSourceAttr.value = t.stringLiteral(componentSource);
               } else {
-                dessnSourceAttr = t.jsxAttribute(
-                  t.jsxIdentifier("data-dessn-source"),
+                vibeVizSourceAttr = t.jsxAttribute(
+                  t.jsxIdentifier("data-vibeviz-source"),
                   t.stringLiteral(componentSource)
                 );
-                existingAttributes.push(dessnSourceAttr);
+                existingAttributes.push(vibeVizSourceAttr);
               }
             }
           }
@@ -417,8 +417,8 @@ function processFile(filePath: string): void {
       plugins: ["jsx", "typescript"],
     });
 
-    // Add dessn attributes
-    addDessnAttributes(ast, filePath);
+    // Add vibeviz attributes
+    addVibeVizAttributes(ast, filePath);
 
     // Generate code from modified AST
     const output = generate(ast, {
@@ -447,8 +447,8 @@ function cleanupFile(filePath: string): void {
       plugins: ["jsx", "typescript"],
     });
 
-    // Remove dessn attributes
-    cleanupDessnAttributes(ast);
+    // Remove vibeviz attributes
+    cleanupVibeVizAttributes(ast);
 
     // Generate code from modified AST
     const output = generate(ast, {
@@ -490,30 +490,33 @@ function findTsxFiles(dir: string): string[] {
 async function main() {
   // Get command line arguments
   const args = process.argv.slice(2);
-  const targetPath = args[0];
   const isCleanup = args.includes("--cleanup");
+  
+  // Filter out flags to get the actual file path
+  const nonFlagArgs = args.filter(arg => !arg.startsWith("--") && !arg.startsWith("-"));
+  const targetPath = nonFlagArgs[0];
 
   // Show usage if help is requested
   if (args.includes("--help") || args.includes("-h")) {
     console.log(`
-🎨 Dessn Attributes Script
+🎨 vibeviz Attributes Script
 
 Usage:
-  bun run scripts/add-dessn-attributes.ts [file-path] [options]
+  bun run scripts/vibeviz-attributes.ts [file-path] [options]
 
 Options:
-  --cleanup    Remove all dessn attributes from files
+  --cleanup    Remove all vibeviz attributes from files
   --help, -h   Show this help message
 
 Examples:
-  bun run scripts/add-dessn-attributes.ts                    # Process all TSX files
-  bun run scripts/add-dessn-attributes.ts src/App.tsx        # Process single file
-  bun run scripts/add-dessn-attributes.ts --cleanup          # Clean all TSX files
-  bun run scripts/add-dessn-attributes.ts src/App.tsx --cleanup  # Clean single file
-  bun run scripts/add-dessn-attributes.ts --help             # Show this help
+  bun run scripts/vibeviz-attributes.ts                    # Process all TSX files
+  bun run scripts/vibeviz-attributes.ts src/App.tsx        # Process single file
+  bun run scripts/vibeviz-attributes.ts --cleanup          # Clean all TSX files
+  bun run scripts/vibeviz-attributes.ts src/App.tsx --cleanup  # Clean single file
+  bun run scripts/vibeviz-attributes.ts --help             # Show this help
 
-The script adds or removes dessn attributes to/from TSX files for visual editing.
-Elements with data-dessn-ignore or data-slot attributes are ignored during addition.
+The script adds or removes vibeviz attributes to/from TSX files for visual editing.
+Elements with data-vibeviz-ignore or data-slot attributes are ignored during addition.
     `);
     return;
   }
@@ -521,7 +524,7 @@ Elements with data-dessn-ignore or data-slot attributes are ignored during addit
   if (isCleanup) {
     if (targetPath) {
       // Cleanup single file
-      console.log(`🧹 Cleaning up dessn attributes from: ${targetPath}\n`);
+      console.log(`🧹 Cleaning up vibeviz attributes from: ${targetPath}\n`);
 
       // Check if file exists and is a .tsx file
       if (!targetPath.endsWith(".tsx")) {
@@ -558,11 +561,11 @@ Elements with data-dessn-ignore or data-slot attributes are ignored during addit
       }
 
       console.log(
-        "\n🎉 All done! Your TSX file has been cleaned of dessn attributes."
+        "\n🎉 All done! Your TSX file has been cleaned of vibeviz attributes."
       );
     } else {
       // Cleanup all files
-      console.log("🧹 Cleaning up dessn attributes from TSX files...\n");
+      console.log("🧹 Cleaning up vibeviz attributes from TSX files...\n");
 
       // Find all TSX files in src/ and components/ui/
       const srcFiles = findTsxFiles("src");
@@ -604,7 +607,7 @@ Elements with data-dessn-ignore or data-slot attributes are ignored during addit
       }
 
       console.log(
-        "\n🎉 All done! Your TSX files have been cleaned of dessn attributes."
+        "\n🎉 All done! Your TSX files have been cleaned of vibeviz attributes."
       );
     }
     return;
@@ -612,7 +615,7 @@ Elements with data-dessn-ignore or data-slot attributes are ignored during addit
 
   if (targetPath) {
     // Process single file (existing behavior)
-    console.log(`🎨 Adding dessn attributes to: ${targetPath}\n`);
+    console.log(`🎨 Adding vibeviz attributes to: ${targetPath}\n`);
 
     // Check if file exists and is a .tsx file
     if (!targetPath.endsWith(".tsx")) {
@@ -646,10 +649,10 @@ Elements with data-dessn-ignore or data-slot attributes are ignored during addit
       console.warn("⚠️ Biome formatting failed:", error);
     }
 
-    console.log("\n🎉 All done! Your TSX file now has dessn attributes.");
+    console.log("\n🎉 All done! Your TSX file now has vibeviz attributes.");
   } else {
     // Process all files (existing behavior)
-    console.log("🎨 Adding dessn attributes to TSX files...\n");
+    console.log("🎨 Adding vibeviz attributes to TSX files...\n");
 
     // Find all TSX files in src/ and components/ui/
     const srcFiles = findTsxFiles("src");
@@ -687,7 +690,7 @@ Elements with data-dessn-ignore or data-slot attributes are ignored during addit
       console.warn("⚠️ Biome formatting failed:", error);
     }
 
-    console.log("\n🎉 All done! Your TSX files now have dessn attributes.");
+    console.log("\n🎉 All done! Your TSX files now have vibeviz attributes.");
   }
 }
 

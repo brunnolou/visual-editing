@@ -10,14 +10,14 @@
   }
 }
 /* Visual Editor Hover Effect */
-[data-dessn-edit-mode="true"] [data-dessn-id]:hover {
+[data-vibeviz-edit-mode="true"] [data-vibeviz-id]:hover {
   position: relative;
 }
 
 /* Highlight only the element directly under the cursor in edit mode */
 
-[data-dessn-edit-mode="true"]
-  [data-dessn-id]:not(:has(:hover)):hover:not([data-dessn-selected])::after {
+[data-vibeviz-edit-mode="true"]
+  [data-vibeviz-id]:not(:has(:hover)):hover:not([data-vibeviz-selected])::after {
   content: "";
   position: absolute;
   inset: -4px;
@@ -28,11 +28,11 @@
 }
 
 /* Visual Editor Selected Element */
-[data-dessn-selected] {
+[data-vibeviz-selected] {
   position: relative;
 }
 
-[data-dessn-selected]::after {
+[data-vibeviz-selected]::after {
   content: "";
   position: absolute;
   inset: -6px;

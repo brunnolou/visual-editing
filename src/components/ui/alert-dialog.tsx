@@ -49,16 +49,8 @@ function AlertDialogContent({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
   return (
-    <AlertDialogPortal
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/alert-dialog.tsx:52:4"
-      data-dessn-simple-class="true"
-    >
-      <AlertDialogOverlay
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/alert-dialog.tsx:57:6"
-        data-dessn-simple-class="true"
-      />
+    <AlertDialogPortal>
+      <AlertDialogOverlay />
 
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"

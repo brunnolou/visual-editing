@@ -24,13 +24,7 @@ function NavigationMenu({
       {...props}
     >
       {children}
-      {viewport && (
-        <NavigationMenuViewport
-          data-dessn-type="div"
-          data-dessn-id="src/components/ui/navigation-menu.tsx:28:6"
-          data-dessn-simple-class="true"
-        />
-      )}
+      {viewport && <NavigationMenuViewport />}
     </NavigationMenuPrimitive.Root>
   );
 }
@@ -83,9 +77,6 @@ function NavigationMenuTrigger({
       <ChevronDownIcon
         className="relative top-[1px] ml-1 size-3 transition duration-300 group-data-[state=open]:rotate-180"
         aria-hidden="true"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/navigation-menu.tsx:83:6"
-        data-dessn-simple-class="true"
       />
     </NavigationMenuPrimitive.Trigger>
   );
@@ -117,8 +108,6 @@ function NavigationMenuViewport({
       className={cn(
         "absolute top-full left-0 isolate z-50 flex justify-center",
       )}
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/navigation-menu.tsx:116:4"
     >
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
@@ -161,12 +150,7 @@ function NavigationMenuIndicator({
       )}
       {...props}
     >
-      <div
-        className="bg-border relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm shadow-md"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/navigation-menu.tsx:164:6"
-        data-dessn-simple-class="true"
-      />
+      <div className="bg-border relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm shadow-md" />
     </NavigationMenuPrimitive.Indicator>
   );
 }

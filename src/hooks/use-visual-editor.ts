@@ -26,7 +26,7 @@ export function useVisualEditor() {
 
   useEffect(() => {
     document.body.setAttribute(
-      "data-dessn-edit-mode",
+      "data-vibeviz-edit-mode",
       isEditMode ? "true" : "false",
     );
   }, [isEditMode]);
@@ -108,7 +108,7 @@ export function useVisualEditor() {
   // Get className from component props instead of DOM
   const getClassNameFromProps = useCallback((element: HTMLElement): string => {
     const componentPropsAttr = element.getAttribute(
-      "data-dessn-component-props",
+      "data-vibeviz-component-props",
     );
     if (componentPropsAttr) {
       try {
@@ -168,14 +168,14 @@ export function useVisualEditor() {
     (element: HTMLElement, newClassName: string) => {
       if (!element) return;
 
-      const dessnId = element.getAttribute("data-dessn-id");
-      if (!dessnId) return;
+      const vibeVizId = element.getAttribute("data-vibeviz-id");
+      if (!vibeVizId) return;
 
       const originalClassName = getClassNameFromProps(element);
 
       // Store the optimistic update
       setOptimisticClassNameUpdates((prev) =>
-        new Map(prev).set(dessnId, {
+        new Map(prev).set(vibeVizId, {
           original: originalClassName,
           optimistic: newClassName,
         }),
@@ -196,8 +196,8 @@ export function useVisualEditor() {
     ) => {
       if (!element) return;
 
-      const dessnId = element.getAttribute("data-dessn-id");
-      if (!dessnId) return;
+      const vibeVizId = element.getAttribute("data-vibeviz-id");
+      if (!vibeVizId) return;
 
       const originalClassName = getClassNameFromProps(element);
       const originalClasses = parseClassNames(originalClassName);
@@ -241,10 +241,10 @@ export function useVisualEditor() {
     (element: HTMLElement) => {
       if (!element) return;
 
-      const dessnId = element.getAttribute("data-dessn-id");
-      if (!dessnId) return;
+      const vibeVizId = element.getAttribute("data-vibeviz-id");
+      if (!vibeVizId) return;
 
-      const update = optimisticClassNameUpdates.get(dessnId);
+      const update = optimisticClassNameUpdates.get(vibeVizId);
       if (update) {
         // Revert to original className
         applyClassNameChanges(element, update.original, update.optimistic);
@@ -252,7 +252,7 @@ export function useVisualEditor() {
         // Remove from optimistic updates
         setOptimisticClassNameUpdates((prev) => {
           const newMap = new Map(prev);
-          newMap.delete(dessnId);
+          newMap.delete(vibeVizId);
           return newMap;
         });
       }
@@ -277,20 +277,20 @@ export function useVisualEditor() {
   const saveClassNameChanges = useCallback(async () => {
     if (!selectedElement || !editingClassName) return;
 
-    const dessnId = selectedElement.getAttribute("data-dessn-id");
-    if (!dessnId) {
-      console.warn("Element missing data-dessn-id");
+    const vibeVizId = selectedElement.getAttribute("data-vibeviz-id");
+    if (!vibeVizId) {
+      console.warn("Element missing data-vibeviz-id");
       return;
     }
 
     try {
       // Update the component prop instead of attribute
-      await updateComponentProp(dessnId, "className", editingClassName);
+      await updateComponentProp(vibeVizId, "className", editingClassName);
 
       // Remove from optimistic updates on success
       setOptimisticClassNameUpdates((prev) => {
         const newMap = new Map(prev);
-        newMap.delete(dessnId);
+        newMap.delete(vibeVizId);
         return newMap;
       });
 
@@ -325,14 +325,14 @@ export function useVisualEditor() {
         return;
       }
 
-      const dessnId = selectedElement.getAttribute("data-dessn-id");
-      if (!dessnId) {
+      const vibeVizId = selectedElement.getAttribute("data-vibeviz-id");
+      if (!vibeVizId) {
         return;
       }
 
       try {
         await updateComponentProp(
-          dessnId,
+          vibeVizId,
           propName,
           editingComponentProps[propName],
         );
@@ -351,13 +351,13 @@ export function useVisualEditor() {
         return;
       }
 
-      const dessnId = selectedElement.getAttribute("data-dessn-id");
-      if (!dessnId) {
+      const vibeVizId = selectedElement.getAttribute("data-vibeviz-id");
+      if (!vibeVizId) {
         return;
       }
 
       try {
-        await updateComponentProp(dessnId, propName, propValue);
+        await updateComponentProp(vibeVizId, propName, propValue);
         console.log(
           `Component prop ${propName} updated successfully with value: ${propValue}`,
         );
@@ -384,9 +384,9 @@ export function useVisualEditor() {
         return;
       }
 
-      // Check if element has data-dessn-id (all elements should have this)
-      const dessnId = target.getAttribute("data-dessn-id");
-      if (!dessnId) {
+      // Check if element has data-vibeviz-id (all elements should have this)
+      const vibeVizId = target.getAttribute("data-vibeviz-id");
+      if (!vibeVizId) {
         return;
       }
 
@@ -397,16 +397,16 @@ export function useVisualEditor() {
 
       // Clear previous selection
       if (selectedElement) {
-        selectedElement.removeAttribute("data-dessn-selected");
+        selectedElement.removeAttribute("data-vibeviz-selected");
       }
 
       // Set new selection
       setSelectedElement(target);
-      target.setAttribute("data-dessn-selected", "");
+      target.setAttribute("data-vibeviz-selected", "");
 
       // Initialize className editing state only for elements with simple className
       const hasSimpleClass =
-        target.getAttribute("data-dessn-simple-class") === "true";
+        target.getAttribute("data-vibeviz-simple-class") === "true";
       if (hasSimpleClass) {
         setEditingClassName(getClassNameFromProps(target) || "");
       } else {
@@ -415,7 +415,7 @@ export function useVisualEditor() {
 
       // Initialize component props editing state for components
       const componentPropsAttr = target.getAttribute(
-        "data-dessn-component-props",
+        "data-vibeviz-component-props",
       );
       if (componentPropsAttr) {
         try {
@@ -444,7 +444,7 @@ export function useVisualEditor() {
       }
 
       // Only make contentEditable if it's a text element
-      if (target.getAttribute("data-dessn-type") === "text") {
+      if (target.getAttribute("data-vibeviz-type") === "text") {
         // Make element contentEditable
         target.contentEditable = "true";
         target.focus();
@@ -469,7 +469,7 @@ export function useVisualEditor() {
               // Only update if text actually changed
               if (newText !== originalText) {
                 try {
-                  await updateText(dessnId, newText);
+                  await updateText(vibeVizId, newText);
                 } catch (error) {
                   console.error("Failed to update text:", error);
                   // Revert to original text on error
@@ -511,7 +511,7 @@ export function useVisualEditor() {
 
           // Only update if text actually changed
           if (newText !== originalText) {
-            updateText(dessnId, newText).catch((error) => {
+            updateText(vibeVizId, newText).catch((error) => {
               console.error("Failed to update text:", error);
               // Revert to original text on error
               target.textContent = originalText;
@@ -553,17 +553,17 @@ export function useVisualEditor() {
   useEffect(() => {
     if (!isEditMode) {
       // Remove hover attributes from all elements
-      const hoverElements = document.querySelectorAll("[data-dessn-hover]");
+      const hoverElements = document.querySelectorAll("[data-vibeviz-hover]");
       hoverElements.forEach((element) => {
-        element.removeAttribute("data-dessn-hover");
+        element.removeAttribute("data-vibeviz-hover");
       });
 
       // Remove selected attributes from all elements
       const selectedElements = document.querySelectorAll(
-        "[data-dessn-selected]",
+        "[data-vibeviz-selected]",
       );
       selectedElements.forEach((element) => {
-        element.removeAttribute("data-dessn-selected");
+        element.removeAttribute("data-vibeviz-selected");
       });
 
       // Clear selected element state
@@ -595,15 +595,15 @@ export function useVisualEditor() {
       ? getClassNameFromProps(selectedElement)
       : null;
     const selectedType =
-      selectedElement?.getAttribute("data-dessn-type");
-    const selectedId = selectedElement?.getAttribute("data-dessn-id");
+      selectedElement?.getAttribute("data-vibeviz-type");
+    const selectedId = selectedElement?.getAttribute("data-vibeviz-id");
     const hasSimpleClass =
-      selectedElement?.getAttribute("data-dessn-simple-class") === "true";
+      selectedElement?.getAttribute("data-vibeviz-simple-class") === "true";
 
     // Parse component props if available
     let componentProps = null;
     const componentPropsAttr = selectedElement?.getAttribute(
-      "data-dessn-component-props",
+      "data-vibeviz-component-props",
     );
     if (componentPropsAttr) {
       try {
@@ -615,7 +615,7 @@ export function useVisualEditor() {
 
     return {
       selectedElement: selectedElement
-        ? selectedElement.getAttribute("data-dessn-component-name") ||
+        ? selectedElement.getAttribute("data-vibeviz-component-name") ||
           selectedElement.tagName.toLowerCase()
         : null,
       selectedClassName,

@@ -11,19 +11,8 @@ import { App } from "./App";
 
 const elem = document.getElementById("root")!;
 const app = (
-  <StrictMode
-    data-dessn-type="div"
-    data-dessn-id="src/frontend.tsx:14:2"
-    data-dessn-component-name="StrictMode"
-    data-dessn-simple-class="true"
-  >
-    <App
-      data-dessn-type="component"
-      data-dessn-id="src/frontend.tsx:20:4"
-      data-dessn-component-name="App"
-      data-dessn-simple-class="true"
-      data-dessn-source="src/App.tsx"
-    />
+  <StrictMode>
+    <App />
   </StrictMode>
 );
 

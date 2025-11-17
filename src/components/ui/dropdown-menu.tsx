@@ -98,19 +98,9 @@ function DropdownMenuCheckboxItem({
       checked={checked}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/dropdown-menu.tsx:101:6"
-        data-dessn-simple-class="true"
-      >
+      <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon
-            className="size-4"
-            data-dessn-type="div"
-            data-dessn-id="src/components/ui/dropdown-menu.tsx:108:10"
-            data-dessn-simple-class="true"
-          />
+          <CheckIcon className="size-4" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -143,19 +133,9 @@ function DropdownMenuRadioItem({
       )}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/dropdown-menu.tsx:146:6"
-        data-dessn-simple-class="true"
-      >
+      <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CircleIcon
-            className="size-2 fill-current"
-            data-dessn-type="div"
-            data-dessn-id="src/components/ui/dropdown-menu.tsx:153:10"
-            data-dessn-simple-class="true"
-          />
+          <CircleIcon className="size-2 fill-current" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -237,12 +217,7 @@ function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon
-        className="ml-auto size-4"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/dropdown-menu.tsx:240:6"
-        data-dessn-simple-class="true"
-      />
+      <ChevronRightIcon className="ml-auto size-4" />
     </DropdownMenuPrimitive.SubTrigger>
   );
 }

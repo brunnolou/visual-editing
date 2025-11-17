@@ -96,9 +96,6 @@ ${colorConfig
           )
           .join("\n"),
       }}
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/chart.tsx:80:4"
-      data-dessn-simple-class="true"
     />
   );
 };
@@ -144,11 +141,7 @@ function ChartTooltipContent({
 
     if (labelFormatter) {
       return (
-        <div
-          className={cn("font-medium", labelClassName)}
-          data-dessn-type="div"
-          data-dessn-id="src/components/ui/chart.tsx:147:8"
-        >
+        <div className={cn("font-medium", labelClassName)}>
           {labelFormatter(value, payload)}
         </div>
       );
@@ -158,15 +151,7 @@ function ChartTooltipContent({
       return null;
     }
 
-    return (
-      <div
-        className={cn("font-medium", labelClassName)}
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/chart.tsx:162:6"
-      >
-        {value}
-      </div>
-    );
+    return <div className={cn("font-medium", labelClassName)}>{value}</div>;
   }, [
     label,
     labelFormatter,
@@ -189,16 +174,9 @@ function ChartTooltipContent({
         "border-border/50 bg-background grid min-w-[8rem] items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs shadow-xl",
         className,
       )}
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/chart.tsx:187:4"
     >
       {!nestLabel ? tooltipLabel : null}
-      <div
-        className="grid gap-1.5"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/chart.tsx:196:6"
-        data-dessn-simple-class="true"
-      >
+      <div className="grid gap-1.5">
         {payload.map((item, index) => {
           const key = `${nameKey || item.name || item.dataKey || "value"}`;
           const itemConfig = getPayloadConfigFromPayload(config, item, key);
@@ -211,8 +189,6 @@ function ChartTooltipContent({
                 "[&>svg]:text-muted-foreground flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5",
                 indicator === "dot" && "items-center",
               )}
-              data-dessn-type="div"
-              data-dessn-id="src/components/ui/chart.tsx:208:12"
             >
               {formatter && item?.value !== undefined && item.name ? (
                 formatter(item.value, item.name, item, index, item.payload)
@@ -239,8 +215,6 @@ function ChartTooltipContent({
                             "--color-border": indicatorColor,
                           } as React.CSSProperties
                         }
-                        data-dessn-type="div"
-                        data-dessn-id="src/components/ui/chart.tsx:225:16"
                       />
                     )
                   )}
@@ -249,32 +223,15 @@ function ChartTooltipContent({
                       "flex flex-1 justify-between leading-none",
                       nestLabel ? "items-end" : "items-center",
                     )}
-                    data-dessn-type="div"
-                    data-dessn-id="src/components/ui/chart.tsx:247:18"
                   >
-                    <div
-                      className="grid gap-1.5"
-                      data-dessn-type="div"
-                      data-dessn-id="src/components/ui/chart.tsx:255:20"
-                      data-dessn-simple-class="true"
-                    >
+                    <div className="grid gap-1.5">
                       {nestLabel ? tooltipLabel : null}
-                      <span
-                        className="text-muted-foreground"
-                        data-dessn-type="div"
-                        data-dessn-id="src/components/ui/chart.tsx:262:22"
-                        data-dessn-simple-class="true"
-                      >
+                      <span className="text-muted-foreground">
                         {itemConfig?.label || item.name}
                       </span>
                     </div>
                     {item.value && (
-                      <span
-                        className="text-foreground font-mono font-medium tabular-nums"
-                        data-dessn-type="div"
-                        data-dessn-id="src/components/ui/chart.tsx:272:18"
-                        data-dessn-simple-class="true"
-                      >
+                      <span className="text-foreground font-mono font-medium tabular-nums">
                         {item.value.toLocaleString()}
                       </span>
                     )}
@@ -315,8 +272,6 @@ function ChartLegendContent({
         verticalAlign === "top" ? "pb-3" : "pt-3",
         className,
       )}
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/chart.tsx:312:4"
     >
       {payload.map((item) => {
         const key = `${nameKey || item.dataKey || "value"}`;
@@ -328,8 +283,6 @@ function ChartLegendContent({
             className={cn(
               "[&>svg]:text-muted-foreground flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3",
             )}
-            data-dessn-type="div"
-            data-dessn-id="src/components/ui/chart.tsx:326:10"
           >
             {itemConfig?.icon && !hideIcon ? (
               <itemConfig.icon />
@@ -339,9 +292,6 @@ function ChartLegendContent({
                 style={{
                   backgroundColor: item.color,
                 }}
-                data-dessn-type="div"
-                data-dessn-id="src/components/ui/chart.tsx:337:12"
-                data-dessn-simple-class="true"
               />
             )}
             {itemConfig?.label}

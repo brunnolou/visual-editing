@@ -56,7 +56,7 @@ export function VisualEditor({
         "bg-stone-800 border-l border-gray-700 flex flex-col dark text-white",
         className,
       )}
-      data-dessn-ignore
+      data-vibeviz-ignore
     >
       {children}
 
@@ -118,7 +118,7 @@ export function VisualEditor({
                                 return (
                                   <div
                                     className="flex items-center gap-2"
-                                    data-dessn-ignore
+                                    data-vibeviz-ignore
                                   >
                                     <label
                                       htmlFor={`prop-${prop.name}`}

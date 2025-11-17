@@ -42,12 +42,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDownIcon
-          className="size-4 opacity-50"
-          data-dessn-type="div"
-          data-dessn-id="src/components/ui/select.tsx:45:8"
-          data-dessn-simple-class="true"
-        />
+        <ChevronDownIcon className="size-4 opacity-50" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -72,11 +67,7 @@ function SelectContent({
         position={position}
         {...props}
       >
-        <SelectScrollUpButton
-          data-dessn-type="div"
-          data-dessn-id="src/components/ui/select.tsx:75:8"
-          data-dessn-simple-class="true"
-        />
+        <SelectScrollUpButton />
 
         <SelectPrimitive.Viewport
           className={cn(
@@ -87,11 +78,7 @@ function SelectContent({
         >
           {children}
         </SelectPrimitive.Viewport>
-        <SelectScrollDownButton
-          data-dessn-type="div"
-          data-dessn-id="src/components/ui/select.tsx:90:8"
-          data-dessn-simple-class="true"
-        />
+        <SelectScrollDownButton />
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
   );
@@ -124,19 +111,9 @@ function SelectItem({
       )}
       {...props}
     >
-      <span
-        className="absolute right-2 flex size-3.5 items-center justify-center"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/select.tsx:127:6"
-        data-dessn-simple-class="true"
-      >
+      <span className="absolute right-2 flex size-3.5 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon
-            className="size-4"
-            data-dessn-type="div"
-            data-dessn-id="src/components/ui/select.tsx:134:10"
-            data-dessn-simple-class="true"
-          />
+          <CheckIcon className="size-4" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -170,12 +147,7 @@ function SelectScrollUpButton({
       )}
       {...props}
     >
-      <ChevronUpIcon
-        className="size-4"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/select.tsx:173:6"
-        data-dessn-simple-class="true"
-      />
+      <ChevronUpIcon className="size-4" />
     </SelectPrimitive.ScrollUpButton>
   );
 }
@@ -193,12 +165,7 @@ function SelectScrollDownButton({
       )}
       {...props}
     >
-      <ChevronDownIcon
-        className="size-4"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/select.tsx:196:6"
-        data-dessn-simple-class="true"
-      />
+      <ChevronDownIcon className="size-4" />
     </SelectPrimitive.ScrollDownButton>
   );
 }

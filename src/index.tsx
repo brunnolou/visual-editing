@@ -1,6 +1,6 @@
 import { serve } from "bun";
 import index from "./index.html";
-import { createASTUpdaterFromDessnId } from "./lib/ast-utils";
+import { createASTUpdaterFromVibeVizId } from "./lib/ast-utils";
 
 const server = serve({
   routes: {
@@ -13,10 +13,10 @@ const server = serve({
           const { targetId, newText } = await req.json();
 
           // Create AST updater from the target ID
-          const astUpdater = createASTUpdaterFromDessnId(targetId);
+          const astUpdater = createASTUpdaterFromVibeVizId(targetId);
 
-          // Update text by dessn-id
-          const result = astUpdater.updateTextByDessnId(targetId, newText);
+          // Update text by vibeviz-id
+          const result = astUpdater.updateTextByVibeVizId(targetId, newText);
 
           if (result.success) {
             return Response.json({
@@ -51,10 +51,10 @@ const server = serve({
           const { targetId, attributeName, attributeValue } = await req.json();
 
           // Create AST updater from the target ID
-          const astUpdater = createASTUpdaterFromDessnId(targetId);
+          const astUpdater = createASTUpdaterFromVibeVizId(targetId);
 
-          // Update attribute by dessn-id
-          const result = astUpdater.updateAttributeByDessnId(
+          // Update attribute by vibeviz-id
+          const result = astUpdater.updateAttributeByVibeVizId(
             targetId,
             attributeName,
             attributeValue,
@@ -93,10 +93,10 @@ const server = serve({
           const { targetId, propName, propValue } = await req.json();
 
           // Create AST updater from the target ID
-          const astUpdater = createASTUpdaterFromDessnId(targetId);
+          const astUpdater = createASTUpdaterFromVibeVizId(targetId);
 
-          // Update component prop by dessn-id
-          const result = astUpdater.updateComponentPropByDessnId(
+          // Update component prop by vibeviz-id
+          const result = astUpdater.updateComponentPropByVibeVizId(
             targetId,
             propName,
             propValue,

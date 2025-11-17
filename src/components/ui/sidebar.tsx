@@ -128,17 +128,7 @@ function SidebarProvider({
 
   return (
     <SidebarContext.Provider value={contextValue}>
-      <TooltipProvider
-        delayDuration={0}
-        data-dessn-type="component"
-        data-dessn-id="src/components/ui/sidebar.tsx:131:6"
-        data-dessn-component-name="TooltipProvider"
-        data-dessn-component-props={
-          '[{"name":"delayDuration","type":"number","isOptional":true},{"name":"skipDelayDuration","type":"number","isOptional":true},{"name":"disableHoverableContent","type":"boolean","possibleValues":["true","false"],"isOptional":true}]'
-        }
-        data-dessn-source="src/components/ui/tooltip.tsx"
-        data-dessn-simple-class="true"
-      >
+      <TooltipProvider delayDuration={0}>
         <div
           data-slot="sidebar-wrapper"
           style={
@@ -192,19 +182,7 @@ function Sidebar({
 
   if (isMobile) {
     return (
-      <Sheet
-        open={openMobile}
-        onOpenChange={setOpenMobile}
-        {...props}
-        data-dessn-type="component"
-        data-dessn-id="src/components/ui/sidebar.tsx:195:6"
-        data-dessn-component-name="Sheet"
-        data-dessn-component-props={
-          '[{"name":"open","type":"boolean","possibleValues":["true","false"],"isOptional":true},{"name":"defaultOpen","type":"boolean","possibleValues":["true","false"],"isOptional":true},{"name":"onOpenChange","type":"(open: boolean) => void","isOptional":true},{"name":"modal","type":"boolean","possibleValues":["true","false"],"isOptional":true}]'
-        }
-        data-dessn-source="src/components/ui/sheet.tsx"
-        data-dessn-simple-class="true"
-      >
+      <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
           data-sidebar="sidebar"
           data-slot="sidebar"
@@ -556,39 +534,13 @@ function SidebarMenuButton({
   }
 
   return (
-    <Tooltip
-      data-dessn-type="component"
-      data-dessn-id="src/components/ui/sidebar.tsx:559:4"
-      data-dessn-component-name="Tooltip"
-      data-dessn-component-props={
-        '[{"name":"open","type":"boolean","possibleValues":["true","false"],"isOptional":true},{"name":"defaultOpen","type":"boolean","possibleValues":["true","false"],"isOptional":true},{"name":"onOpenChange","type":"(open: boolean) => void","isOptional":true},{"name":"delayDuration","type":"number","isOptional":true},{"name":"disableHoverableContent","type":"boolean","possibleValues":["true","false"],"isOptional":true}]'
-      }
-      data-dessn-source="src/components/ui/tooltip.tsx"
-      data-dessn-simple-class="true"
-    >
-      <TooltipTrigger
-        asChild
-        data-dessn-type="component"
-        data-dessn-id="src/components/ui/sidebar.tsx:569:6"
-        data-dessn-component-name="TooltipTrigger"
-        data-dessn-source="src/components/ui/tooltip.tsx"
-        data-dessn-simple-class="true"
-      >
-        {button}
-      </TooltipTrigger>
+    <Tooltip>
+      <TooltipTrigger asChild>{button}</TooltipTrigger>
       <TooltipContent
         side="right"
         align="center"
         hidden={state !== "collapsed" || isMobile}
         {...tooltip}
-        data-dessn-type="component"
-        data-dessn-id="src/components/ui/sidebar.tsx:579:6"
-        data-dessn-component-name="TooltipContent"
-        data-dessn-component-props={
-          '[{"name":"forceMount","type":"true","possibleValues":[null],"isOptional":true}]'
-        }
-        data-dessn-source="src/components/ui/tooltip.tsx"
-        data-dessn-simple-class="true"
       />
     </Tooltip>
   );

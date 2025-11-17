@@ -75,23 +75,10 @@ function PaginationPrevious({
       size="default"
       className={cn("gap-1 px-2.5 sm:pl-2.5", className)}
       {...props}
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/pagination.tsx:73:4"
     >
-      <ChevronLeftIcon
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/pagination.tsx:81:6"
-        data-dessn-simple-class="true"
-      />
+      <ChevronLeftIcon />
 
-      <span
-        className="hidden sm:block"
-        data-dessn-type="text"
-        data-dessn-id="src/components/ui/pagination.tsx:87:6"
-        data-dessn-simple-class="true"
-      >
-        Previous
-      </span>
+      <span className="hidden sm:block">Previous</span>
     </PaginationLink>
   );
 }
@@ -106,22 +93,9 @@ function PaginationNext({
       size="default"
       className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
       {...props}
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/pagination.tsx:104:4"
     >
-      <span
-        className="hidden sm:block"
-        data-dessn-type="text"
-        data-dessn-id="src/components/ui/pagination.tsx:112:6"
-        data-dessn-simple-class="true"
-      >
-        Next
-      </span>
-      <ChevronRightIcon
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/pagination.tsx:120:6"
-        data-dessn-simple-class="true"
-      />
+      <span className="hidden sm:block">Next</span>
+      <ChevronRightIcon />
     </PaginationLink>
   );
 }

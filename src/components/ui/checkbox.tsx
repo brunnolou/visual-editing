@@ -23,12 +23,7 @@ function Checkbox({
         data-slot="checkbox-indicator"
         className="flex items-center justify-center text-current transition-none"
       >
-        <CheckIcon
-          className="size-3.5"
-          data-dessn-type="div"
-          data-dessn-id="src/components/ui/checkbox.tsx:26:8"
-          data-dessn-simple-class="true"
-        />
+        <CheckIcon className="size-3.5" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

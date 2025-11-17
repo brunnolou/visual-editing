@@ -20,7 +20,7 @@ export function App() {
   } = useVisualEditor();
 
   return (
-    <div className="flex w-full" data-dessn-ignore>
+    <div className="flex w-full" data-vibeviz-ignore>
       {/* Main Content */}
       <main className="flex flex-col p-4 gap-8 mx-auto w-full max-w-full overflow-x-scroll">
         <div className="w-md mx-auto">
@@ -37,7 +37,7 @@ export function App() {
         saveClassNameChanges={saveClassNameChanges}
         handleComponentPropChange={handleComponentPropChange}
         saveComponentPropChangesWithValue={saveComponentPropChangesWithValue}
-        data-dessn-ignore
+        data-vibeviz-ignore
       >
         <div className="absolute top-2 right-full mr-2">
           <Button

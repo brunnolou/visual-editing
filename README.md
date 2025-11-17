@@ -40,7 +40,7 @@ graph TB
 
 ### 1. Build Pipeline
 
-- **Dessn Attributes Script**: Pre-processes TSX files to add `data-dessn-*` attributes
+- **vibeviz Attributes Script**: Pre-processes TSX files to add `data-vibeviz-*` attributes
 - **AST Parser**: Uses Babel to parse and modify React components
 - **Component Resolver**: Resolves component imports and source locations
 - **Prop Analyzer**: Extracts component prop information using TypeScript
@@ -63,7 +63,7 @@ graph TB
 
 ### 4. Real-time Data Flow
 
-- **Dessn IDs**: Unique identifiers linking DOM elements to source code
+- **vibeviz IDs**: Unique identifiers linking DOM elements to source code
 - **Component Props**: Serialized component prop information
 - **Class Names**: CSS class management with optimistic updates
 - **Live Preview**: Instant visual feedback during editing
@@ -71,7 +71,7 @@ graph TB
 ## Development Workflow
 
 1. **Development**: Write React components with standard JSX
-2. **Build**: Run build script to add dessn attributes automatically
+2. **Build**: Run build script to add vibeviz attributes automatically
 3. **Runtime**: Use visual editor to modify components in real-time
 4. **Save**: Changes are automatically saved back to source files
 5. **Format**: Code is automatically formatted and linted
@@ -105,39 +105,39 @@ To run for production:
 bun start
 ```
 
-## Dessn Attributes Script
+## vibeviz Attributes Script
 
-The dessn attributes script automatically adds visual editing attributes to your TSX files, enabling the visual editor to understand and manipulate your components.
+The vibeviz attributes script automatically adds visual editing attributes to your TSX files, enabling the visual editor to understand and manipulate your components.
 
 ### Usage
 
 ```bash
 # Process all TSX files in src/ and components/ui/
-bun run scripts/add-dessn-attributes.ts
+bun run scripts/add-vibeviz-attributes.ts
 
 # Process a single file
-bun run scripts/add-dessn-attributes.ts src/App.tsx
+bun run scripts/add-vibeviz-attributes.ts src/App.tsx
 
 # Show help
-bun run scripts/add-dessn-attributes.ts --help
+bun run scripts/add-vibeviz-attributes.ts --help
 ```
 
 ### What it does
 
 The script analyzes your TSX files and adds the following attributes:
 
-- `data-dessn-type`: Identifies element types (`text`, `img`, `component`, `div`)
-- `data-dessn-id`: Unique identifier for each element
-- `data-dessn-component-name`: Component name for React components
-- `data-dessn-simple-class`: Marks elements with simple className strings
-- `data-dessn-component-props`: Serialized component props for editing
-- `data-dessn-source`: Source file path for components
+- `data-vibeviz-type`: Identifies element types (`text`, `img`, `component`, `div`)
+- `data-vibeviz-id`: Unique identifier for each element
+- `data-vibeviz-component-name`: Component name for React components
+- `data-vibeviz-simple-class`: Marks elements with simple className strings
+- `data-vibeviz-component-props`: Serialized component props for editing
+- `data-vibeviz-source`: Source file path for components
 
 ### Ignored Elements
 
 Elements with these attributes are ignored during processing:
 
-- `data-dessn-ignore`: Explicitly ignore an element and its children
+- `data-vibeviz-ignore`: Explicitly ignore an element and its children
 - `data-slot`: Radix UI slot elements (automatically ignored)
 
 ### Examples
@@ -154,23 +154,23 @@ Elements with these attributes are ignored during processing:
 After processing
 <div
   className="container"
-  data-dessn-type="div"
-  data-dessn-id="src/App.tsx:5:3"
+  data-vibeviz-type="div"
+  data-vibeviz-id="src/App.tsx:5:3"
 >
   <h1
-    data-dessn-type="text"
-    data-dessn-id="src/App.tsx:6:5"
-    data-dessn-simple-class="true"
+    data-vibeviz-type="text"
+    data-vibeviz-id="src/App.tsx:6:5"
+    data-vibeviz-simple-class="true"
   >
     Hello World
   </h1>
   <Button
     variant="default"
-    data-dessn-type="component"
-    data-dessn-id="src/App.tsx:7:5"
-    data-dessn-component-name="Button"
-    data-dessn-component-props='[{"name":"className","type":"string","isOptional":true,"selectedValue":"flex-1"},{"name":"variant","type":"string","possibleValues":["default","destructive","outline","secondary","ghost","link"],"isOptional":true,"defaultValue":"default","selectedValue":"outline"},{"name":"size","type":"string","possibleValues":["default","sm","lg","icon"],"isOptional":true,"defaultValue":"default"}]'
-    data-dessn-source="src/components/ui/button.tsx"
+    data-vibeviz-type="component"
+    data-vibeviz-id="src/App.tsx:7:5"
+    data-vibeviz-component-name="Button"
+    data-vibeviz-component-props='[{"name":"className","type":"string","isOptional":true,"selectedValue":"flex-1"},{"name":"variant","type":"string","possibleValues":["default","destructive","outline","secondary","ghost","link"],"isOptional":true,"defaultValue":"default","selectedValue":"outline"},{"name":"size","type":"string","possibleValues":["default","sm","lg","icon"],"isOptional":true,"defaultValue":"default"}]'
+    data-vibeviz-source="src/components/ui/button.tsx"
   >
     Click me
   </Button>

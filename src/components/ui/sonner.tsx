@@ -16,9 +16,6 @@ const Toaster = ({ ...props }: ToasterProps) => {
         } as React.CSSProperties
       }
       {...props}
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/sonner.tsx:8:4"
-      data-dessn-simple-class="true"
     />
   );
 };

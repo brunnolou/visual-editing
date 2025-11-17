@@ -36,116 +36,25 @@ const GridCard = ({
   const TrendIcon = trend.isPositive ? IconTrendingUp : IconTrendingDown;
 
   return (
-    <Card
-      className={cn("@container/card", className)}
-      data-dessn-type="component"
-      data-dessn-id="src/components/section-cards.tsx:39:4"
-      data-dessn-component-name="Card"
-      data-dessn-component-props={
-        '[{"name":"className","type":"string","isOptional":true}]'
-      }
-      data-dessn-source="src/components/ui/card.tsx"
-    >
-      <CardHeader
-        data-dessn-type="component"
-        data-dessn-id="src/components/section-cards.tsx:49:6"
-        data-dessn-component-name="CardHeader"
-        data-dessn-simple-class="true"
-        data-dessn-component-props={
-          '[{"name":"className","type":"string","isOptional":true}]'
-        }
-        data-dessn-source="src/components/ui/card.tsx"
-      >
-        <CardDescription
-          className="flex gap-1"
-          data-dessn-type="component"
-          data-dessn-id="src/components/section-cards.tsx:59:8"
-          data-dessn-component-name="CardDescription"
-          data-dessn-simple-class="true"
-          data-dessn-component-props={
-            '[{"name":"className","type":"string","isOptional":true,"selectedValue":"flex gap-1"}]'
-          }
-          data-dessn-source="src/components/ui/card.tsx"
-        >
-          {title}
-        </CardDescription>
-        <CardTitle
-          className="text-3xl font-semibold tabular-nums @[250px]/card:text-3xl"
-          data-dessn-type="component"
-          data-dessn-id="src/components/section-cards.tsx:72:8"
-          data-dessn-component-name="CardTitle"
-          data-dessn-simple-class="true"
-          data-dessn-component-props={
-            '[{"name":"className","type":"string","isOptional":true,"selectedValue":"text-3xl font-semibold tabular-nums @[250px]/card:text-3xl"}]'
-          }
-          data-dessn-source="src/components/ui/card.tsx"
-        >
+    <Card className={cn("@container/card", className)}>
+      <CardHeader>
+        <CardDescription className="flex gap-1">{title}</CardDescription>
+        <CardTitle className="text-3xl font-semibold tabular-nums @[250px]/card:text-3xl">
           {value}
         </CardTitle>
-        <CardAction
-          data-dessn-type="component"
-          data-dessn-id="src/components/section-cards.tsx:85:8"
-          data-dessn-component-name="CardAction"
-          data-dessn-simple-class="true"
-          data-dessn-component-props={
-            '[{"name":"className","type":"string","isOptional":true}]'
-          }
-          data-dessn-source="src/components/ui/card.tsx"
-        >
-          <Badge
-            variant="outline"
-            data-dessn-type="component"
-            data-dessn-id="src/components/section-cards.tsx:95:10"
-            data-dessn-component-name="Badge"
-            data-dessn-simple-class="true"
-            data-dessn-component-props={
-              '[{"name":"className","type":"string","isOptional":true}]'
-            }
-            data-dessn-source="src/components/ui/badge.tsx"
-          >
-            <TrendIcon
-              data-dessn-type="div"
-              data-dessn-id="src/components/section-cards.tsx:106:12"
-              data-dessn-simple-class="true"
-            />
+        <CardAction>
+          <Badge variant="outline">
+            <TrendIcon />
 
             {trend.value}
           </Badge>
         </CardAction>
       </CardHeader>
-      <CardFooter
-        className="items-start text-sm flex flex-col gap-4"
-        data-dessn-type="component"
-        data-dessn-id="src/components/section-cards.tsx:116:6"
-        data-dessn-component-name="CardFooter"
-        data-dessn-simple-class="true"
-        data-dessn-component-props={
-          '[{"name":"className","type":"string","isOptional":true,"selectedValue":"items-start text-sm flex flex-col gap-4"}]'
-        }
-        data-dessn-source="src/components/ui/card.tsx"
-      >
-        <div
-          className="line-clamp-1 flex gap-2 font-medium"
-          data-dessn-type="div"
-          data-dessn-id="src/components/section-cards.tsx:127:8"
-          data-dessn-simple-class="true"
-        >
-          {footer.mainText}{" "}
-          <TrendIcon
-            className="size-4"
-            data-dessn-type="div"
-            data-dessn-id="src/components/section-cards.tsx:134:10"
-            data-dessn-simple-class="true"
-          />
+      <CardFooter className="items-start text-sm flex flex-col gap-4">
+        <div className="line-clamp-1 flex gap-2 font-medium">
+          {footer.mainText} <TrendIcon className="size-4" />
         </div>
-        <div
-          className="text-muted-foreground"
-          data-dessn-type="div"
-          data-dessn-id="src/components/section-cards.tsx:141:8"
-          data-dessn-simple-class="true"
-        >
-          {footer.subText}
-        </div>
+        <div className="text-muted-foreground">{footer.subText}</div>
       </CardFooter>
     </Card>
   );
@@ -212,11 +121,7 @@ export function SectionCards({ className }: SectionCardsProps) {
   ];
 
   return (
-    <div
-      className={cn("grid grid-cols-2 gap-4", className)}
-      data-dessn-type="div"
-      data-dessn-id="src/components/section-cards.tsx:215:4"
-    >
+    <div className={cn("grid grid-cols-2 gap-4", className)}>
       {cards.map((card) => (
         <GridCard
           key={card.title}
@@ -225,9 +130,6 @@ export function SectionCards({ className }: SectionCardsProps) {
           description={card.description}
           trend={card.trend}
           footer={card.footer}
-          data-dessn-type="div"
-          data-dessn-id="src/components/section-cards.tsx:221:8"
-          data-dessn-simple-class="true"
         />
       ))}
     </div>

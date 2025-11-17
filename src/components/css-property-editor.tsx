@@ -236,7 +236,7 @@ export function CSSPropertyEditor({
   return (
     <div
       className="flex flex-col gap-2 p-3 border rounded-md"
-      data-dessn-ignore
+      data-vibeviz-ignore
     >
       <div className="flex justify-stretch gap-2">
         {/* Flex Direction Section */}

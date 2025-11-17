@@ -126,14 +126,14 @@ const formatFileSize = (bytes: number): string => {
 
 console.log("\n🚀 Starting build process...\n");
 
-// Add dessn attributes to TSX files before building
-console.log("🎨 Adding dessn attributes to TSX files...");
+// Add vibeviz attributes to TSX files before building
+console.log("🎨 Adding vibeviz attributes to TSX files...");
 try {
   const { execSync } = require("node:child_process");
-  execSync("bun scripts/add-dessn-attributes.ts", { stdio: "inherit" });
-  console.log("✅ Dessn attributes added successfully\n");
+  execSync("bun scripts/add-vibeviz-attributes.ts", { stdio: "inherit" });
+  console.log("✅ vibeviz attributes added successfully\n");
 } catch (error) {
-  console.warn("⚠️ Failed to add dessn attributes:", error);
+  console.warn("⚠️ Failed to add vibeviz attributes:", error);
   console.log("Continuing with build...\n");
 }
 

@@ -20,11 +20,7 @@ function Tooltip({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
   return (
-    <TooltipProvider
-      data-dessn-type="div"
-      data-dessn-id="src/components/ui/tooltip.tsx:23:4"
-      data-dessn-simple-class="true"
-    >
+    <TooltipProvider>
       <TooltipPrimitive.Root data-slot="tooltip" {...props} />
     </TooltipProvider>
   );

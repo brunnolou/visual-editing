@@ -72,12 +72,7 @@ function ContextMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon
-        className="ml-auto"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/context-menu.tsx:75:6"
-        data-dessn-simple-class="true"
-      />
+      <ChevronRightIcon className="ml-auto" />
     </ContextMenuPrimitive.SubTrigger>
   );
 }
@@ -155,19 +150,9 @@ function ContextMenuCheckboxItem({
       checked={checked}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/context-menu.tsx:158:6"
-        data-dessn-simple-class="true"
-      >
+      <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
-          <CheckIcon
-            className="size-4"
-            data-dessn-type="div"
-            data-dessn-id="src/components/ui/context-menu.tsx:165:10"
-            data-dessn-simple-class="true"
-          />
+          <CheckIcon className="size-4" />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -189,19 +174,9 @@ function ContextMenuRadioItem({
       )}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center"
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/context-menu.tsx:192:6"
-        data-dessn-simple-class="true"
-      >
+      <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
-          <CircleIcon
-            className="size-2 fill-current"
-            data-dessn-type="div"
-            data-dessn-id="src/components/ui/context-menu.tsx:199:10"
-            data-dessn-simple-class="true"
-          />
+          <CircleIcon className="size-2 fill-current" />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}

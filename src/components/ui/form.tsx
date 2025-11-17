@@ -35,12 +35,7 @@ const FormField = <
 }: ControllerProps<TFieldValues, TName>) => {
   return (
     <FormFieldContext.Provider value={{ name: props.name }}>
-      <Controller
-        {...props}
-        data-dessn-type="div"
-        data-dessn-id="src/components/ui/form.tsx:38:6"
-        data-dessn-simple-class="true"
-      />
+      <Controller {...props} />
     </FormFieldContext.Provider>
   );
 };
